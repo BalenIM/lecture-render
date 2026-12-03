@@ -8,7 +8,8 @@ on:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {m: ${{ steps.s.outputs.m }}}
+    outputs:
+      m: ${{ steps.s.outputs.m }}
     steps:
       - uses: actions/checkout@v4
       - id: s
@@ -16,7 +17,10 @@ jobs:
   part:
     needs: plan
     runs-on: ubuntu-latest
-    strategy: {fail-fast: false, matrix: {p: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(needs.plan.outputs.m) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
