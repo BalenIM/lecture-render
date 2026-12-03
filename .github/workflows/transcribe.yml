@@ -1,0 +1,32 @@
+name: transcribe
+on:
+  workflow_dispatch:
+    inputs:
+      folder: {description: "folder in voices/", default: "htn"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.s.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "m=$(cd voices/${{ inputs.folder }} && ls *.wav | sed 's/.wav$//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  words:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          cd voices/${{ inputs.folder }}
+          npx -y hyperframes@0.10.10 transcribe ${{ matrix.k }}.wav --engine parakeet --json
+          ls; f=$(ls -t *.json | head -1); mv "$f" ${{ matrix.k }}.words.json
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.k }}", path: "voices/${{ inputs.folder }}/${{ matrix.k }}.words.json", retention-days: 3}
