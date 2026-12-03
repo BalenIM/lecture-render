@@ -1,0 +1,43 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: "folder in projects/", default: "htn"}
+      parts: {description: "parallel parts", default: "10"}
+      fps: {description: "fps", default: "30"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: ${{ steps.s.outputs.m }}}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "m=$(node split.js projects/${{ inputs.project }} ${{ inputs.parts }})" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {p: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+      - name: render
+        run: |
+          cd projects/${{ inputs.project }}
+          npx -y hyperframes@0.10.10 render --fps ${{ inputs.fps }} -w auto --start ${{ matrix.p.start }} --end ${{ matrix.p.end }} -o $GITHUB_WORKSPACE/part-$(printf %02d ${{ matrix.p.i }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.p.i }}", path: "part-*.mp4", retention-days: 3}
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls part-*.mp4 | sort | sed "s/.*/file '&'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c:v copy -c:a aac -b:a 192k -movflags +faststart final.mp4
+          ls -la final.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "final-${{ inputs.project }}", path: final.mp4, retention-days: 7}
