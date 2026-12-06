@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: s
-        run: echo "m=$(cd voices/${{ inputs.folder }} && ls *.wav | sed 's/.wav$//' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        run: echo "m=$(cd voices/${{ inputs.folder }} && ls *.wav *.mp3 2>/dev/null | sed -E 's/\.(wav|mp3)$//' | sort -u | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
   words:
     needs: plan
     runs-on: ubuntu-latest
@@ -26,6 +26,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: |
           cd voices/${{ inputs.folder }}
+          [ -f ${{ matrix.k }}.wav ] || ffmpeg -v error -i ${{ matrix.k }}.mp3 -ar 24000 -ac 1 ${{ matrix.k }}.wav
           npx -y hyperframes@0.10.10 models install parakeet
           npx -y hyperframes@0.10.10 transcribe ${{ matrix.k }}.wav --engine parakeet --json
           ls; f=$(ls -t *.json | head -1); mv "$f" ${{ matrix.k }}.words.json
