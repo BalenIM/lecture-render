@@ -30,6 +30,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cd projects/${{ inputs.project }}
+          ls audio/part_* >/dev/null 2>&1 && [ ! -f audio/mix.mp3 ] && cat audio/part_* > audio/mix.mp3 || true
           [ -f audio/mix.mp3 ] || (mkdir -p audio && gh release download audio-${{ inputs.project }} -R ${{ github.repository }} -p mix.mp3 -D audio)
           npx -y hyperframes@0.10.10 render --fps ${{ inputs.fps }} -w auto --start ${{ matrix.p.start }} --end ${{ matrix.p.end }} -o $GITHUB_WORKSPACE/part-$(printf %02d ${{ matrix.p.i }}).mp4
       - uses: actions/upload-artifact@v4
