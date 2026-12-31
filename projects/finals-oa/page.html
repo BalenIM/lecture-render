@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AXC;src:url(fonts/Archivo_ExtraCondensed-Black.ttf)}@font-face{font-family:ITB;src:url(fonts/InterTight-Bold.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#F4F0E8;color:#16161A;font-family:ITB}
+svg.f{position:absolute;inset:0;width:1920px;height:1080px}
+#sub{position:absolute;top:200px;left:120px;right:120px;text-align:center;font-size:58px;line-height:1.25}#sub.solo{top:120px;font-size:70px}
+#sub span{margin:0 8px;display:inline-block}
+#big{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:AXC;font-size:122px;line-height:1;white-space:nowrap}
+#big b{font-weight:400;padding:4px 34px;background:linear-gradient(#FFE169,#FFE169) no-repeat left/var(--p,0%) 100%}
+#big b{position:relative;display:inline-block}#big i{font:34px/1.05 ITB;font-style:normal;position:absolute;left:100%;top:34px;margin-left:22px;color:#6b665c;white-space:pre;text-align:left}#big i.important{color:#fff;background:#D8281C;padding:9px 16px;top:42px}
+.t{font-family:ITB;font-size:50px;fill:#16161A;text-anchor:middle}.ax{font-family:AXC;fill:#16161A;text-anchor:middle}
+#slide{position:absolute;left:36px;top:190px;width:1244px;height:700px;border:6px solid #16161A;background:#fff;overflow:hidden;display:none}
+#slide img{width:100%;display:block;position:absolute;left:0;top:0;mix-blend-mode:multiply}
+#hl{position:absolute;inset:0;width:100%;height:100%}
+#hl2{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#pan{position:absolute;left:1296px;top:300px;width:616px;height:450px;overflow:hidden;display:none}
+</style></head><body>
+<svg class="f"><defs><filter id="ink" x="0" y="0" width="1920" height="1080" filterUnits="userSpaceOnUse"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs></svg>
+<svg class="f" viewBox="0 0 1920 1080" id="main"><g id="cam" filter="url(#ink)"></g></svg>
+<div id="sub"></div><div id="big"></div><div id="slide"><svg id="hl" viewBox="0 0 1000 562.5"></svg><img id="im"><svg id="hl2" viewBox="0 0 1000 562.5"></svg></div>
+<svg id="pan" viewBox="230 235 1460 835"><g id="cam2" filter="url(#ink)"></g></svg>
+<script src="parse.js"></script><script src="slides.js"></script><script src="lib.js"></script><script src="props.js"></script><script src="engine.js"></script></body></html>

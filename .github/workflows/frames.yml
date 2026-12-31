@@ -1,0 +1,36 @@
+name: frames
+run-name: "${{ inputs.lec }} ${{ inputs.topic }}"
+on:
+  workflow_dispatch:
+    inputs:
+      lec: {description: "projects/finals-<lec>", required: true}
+      topic: {description: "topic id", required: true}
+      frames: {description: "frame count", required: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.s.outputs.m }}"}
+    steps:
+      - id: s
+        run: |
+          N=${{ inputs.frames }}; K=$(( (N+1799)/1800 ))
+          echo "m=$(seq 0 $((K-1)) | jq -cs --argjson n $N --argjson k $K 'map({i:.,a:((.*$n/$k)|floor),b:(((.+1)*$n/$k)|floor)})')" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: {p: "${{ fromJSON(needs.plan.outputs.m) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "projects/finals-${{ inputs.lec }}"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core && cd projects/finals-${{ inputs.lec }} && npm i --silent --no-save playwright-core@1.55
+      - name: render
+        env: {CHROME: /usr/bin/google-chrome}
+        run: |
+          cd projects/finals-${{ inputs.lec }}; mkdir -p out; A=${{ matrix.p.a }}; Z=${{ matrix.p.b }}; I=$(printf %03d ${{ matrix.p.i }}); P=()
+          for j in 0 1 2; do a=$((A+(Z-A)*j/3)); b=$((A+(Z-A)*(j+1)/3)); node $(cat CMD) "${{ inputs.topic }}" $a $b out/p_${I}_$j.mp4 & P+=($!); done
+          for p in ${P[@]}; do wait $p; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "p-${{ matrix.p.i }}", path: "projects/finals-${{ inputs.lec }}/out/p_*.mp4", retention-days: 2}

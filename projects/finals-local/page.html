@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AXC;src:url(fonts/Archivo_ExtraCondensed-Black.ttf)}@font-face{font-family:ITB;src:url(fonts/InterTight-Bold.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#F4F0E8;color:#16161A;font-family:ITB}
+#v{position:absolute;inset:0;width:1920px;height:1080px}
+#sub{position:absolute;top:196px;left:0;right:0;text-align:center;font-size:58px;line-height:1.2}#sub span{margin:0 8px;display:inline-block}
+#big{position:absolute;left:0;right:0;top:44px;text-align:center;font-family:AXC;font-size:118px;line-height:1.06;white-space:nowrap}
+#big b{font-weight:400;padding:4px 32px;display:inline-block;background:linear-gradient(#FFE169,#FFE169) no-repeat left/var(--p,0%) 100%}#big i{font-style:normal;color:#D8281C}#big sup,#big sub{font-size:.55em;line-height:0}
+#big small{display:block;font:36px ITB;margin-top:14px}
+#tag{position:absolute;left:44px;top:36px;font-size:32px;border:4px solid #16161A;border-radius:10px;padding:4px 16px}
+.t{font-family:ITB;fill:#16161A;text-anchor:middle}.ax{font-family:AXC}
+.s{fill:none;stroke:#16161A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.red{stroke:#D8281C}.fr{fill:#D8281C}.blu{stroke:#2C6FBF}.gry{stroke:#A79F90}.fg{fill:#A79F90}
+#slide{position:absolute;left:44px;top:170px;width:1270px;height:714px;border:6px solid #16161A;background:#fff;overflow:hidden;display:none}
+#slide img{width:100%;height:100%;display:block;position:absolute;left:0;top:0;mix-blend-mode:multiply}#hl{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<svg id="v" viewBox="0 0 1920 1080"><defs><filter id="ink" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><clipPath id="rc"><rect x="1326" y="120" width="590" height="820"/></clipPath></defs><g id="cam" filter="url(#ink)"></g></svg>
+<div id="slide"><svg id="hl" viewBox="0 0 960 540"></svg><img id="si"></div><div id="sub"></div><div id="big"></div><div id="tag" style="display:none"></div>
+<script>const q=new URLSearchParams(location.search).get('t');document.write(`<script src="topics/${q}.data.js"><\/script><script src="mols.js"><\/script><script src="engine.js"><\/script><script src="topics/${q}.js"><\/script>`)</script></body></html>
