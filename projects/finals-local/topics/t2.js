@@ -42,4 +42,4 @@ fx('pen','coc-.1',.9);fx('pen','dic',.9);fx('pop','dic+.8');
 shot('rule','s6',t=>{const o={r:t>T.r1&&t<T.r2?'red':'',l:t>T.r2&&t<T.r3?'red':'',a:t>T.r3?'red':''};return plan(960,640,9,{s:1.8,...o})});
 fx('pop','r1');fx('pop','r2');fx('pop','r3');
 rep('s6','s7','ring','real',[180,380,1560,680]);rep('s7','s7b','noi','trap',[1080,290,560,760]);rep('s7b','s8','n1','noi',[330,290,560,760]);
-rep('s8','s8b','kest','kamd',[230,320,1250,400]);rep('s8b','s8c','kamd','names',[230,700,1400,360]);rep('s8c','end+2','d1-.2','kill',[60,320,1820,640]);
+rep('s8','s8b','kest','kamd',[230,320,1250,400]);rep('s8b','s8c','kamd','names',[230,690,1570,390]);rep('s8c','end+2','d1-.2','kill',[60,320,1820,640]);
